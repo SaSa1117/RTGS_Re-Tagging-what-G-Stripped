@@ -1,3 +1,7 @@
+# RTGS (Re-Tagging-what-G-Stripped)
+# Copyright (C) 2026 SaSa1117
+# SPDX-License-Identifier: GPL-2.0-or-later
+
 import csv
 import ctypes
 import difflib
@@ -1384,6 +1388,7 @@ class AboutDialog(tk.Toplevel):
             font=("", 11, "bold"),
         ).pack(anchor=tk.W, pady=(0, 2))
 
+	ttk.Label(body, text="Copyright (C) 2026 SaSa1117").pack(anchor=tk.W, pady=(0, 2))
         ttk.Label(body, text=tr("app.subtitle")).pack(anchor=tk.W, pady=(0, 4))
         ttk.Label(body, text=tr("about.app_license")).pack(anchor=tk.W, pady=(0, 10))
         ttk.Label(body, text=tr("about.notices_lbl")).pack(anchor=tk.W, pady=(0, 4))

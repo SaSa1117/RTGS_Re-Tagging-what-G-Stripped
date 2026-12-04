@@ -2,11 +2,18 @@
 RTGS (Re-Tagging-what-G-Stripped) - License & Third-Party Software Notices
 ================================================================================
 
-This application ("RTGS (Re-Tagging-what-G-Stripped)") is distributed under the
-terms of the GNU General Public License v2.0 or later (GPL-2.0-or-later), because
-it uses the Mutagen library licensed under GPL-2.0-or-later.
+Copyright (C) 2026 SaSa1117
 
-See LICENSE.txt for the full text of the GNU General Public License v2.0.
+This application ("RTGS (Re-Tagging-what-G-Stripped)") is free software; you can
+redistribute it and/or modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See LICENSE.txt for more
+details.
+
 Source code is available at:
   https://github.com/SaSa1117/RTGS_Re-Tagging-what-G-Stripped
 
