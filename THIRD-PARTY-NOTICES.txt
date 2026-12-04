@@ -1,0 +1,66 @@
+================================================================================
+RTGS (Re-Tagging-what-G-Stripped) - License & Third-Party Software Notices
+================================================================================
+
+This application ("RTGS (Re-Tagging-what-G-Stripped)") is distributed under the
+terms of the GNU General Public License v2.0 or later (GPL-2.0-or-later), because
+it uses the Mutagen library licensed under GPL-2.0-or-later.
+
+See LICENSE.txt for the full text of the GNU General Public License v2.0.
+Source code is available at:
+  https://github.com/SaSa1117/RTGS_Re-Tagging-what-G-Stripped
+
+--------------------------------------------------------------------------------
+Third-Party Components
+--------------------------------------------------------------------------------
+
+1. Mutagen
+   Copyright (C) 2005 Joe Wreschnig, Michael Urman
+   Copyright (C) 2012-2023 Christoph Reiter
+   License : GNU General Public License v2.0 or later (GPL-2.0-or-later)
+   Source  : https://github.com/quodlibet/mutagen
+   Full text: LICENSE.txt
+
+2. Chromaprint (fpcalc.exe)
+   Copyright (C) 2010-2022 Lukáš Lalinský
+   License : MIT License (Chromaprint library)
+             GNU Lesser General Public License v2.1 or later (fpcalc.exe binary
+             linked with FFmpeg)
+   Source  : https://github.com/acoustid/chromaprint
+             https://acoustid.org/chromaprint
+   Full text: licenses/LGPL-2.1.txt
+
+3. FFmpeg (statically linked in fpcalc.exe)
+   Copyright (C) 2000-2026 the FFmpeg developers
+   License : GNU Lesser General Public License v2.1 or later (LGPL-2.1-or-later)
+   Source  : https://ffmpeg.org/
+   Full text: licenses/LGPL-2.1.txt
+
+4. pygame-ce (Pygame Community Edition) & Bundled SDL Libraries
+   Copyright (C) Pygame Community Edition Contributors
+   License : GNU Lesser General Public License v2.1 or later (LGPL-2.1-or-later)
+   Source  : https://github.com/pygame-community/pygame-ce
+   Bundled dependencies include SDL2 / SDL2_mixer (zlib License),
+   mpg123 (LGPL-2.1), libvorbis / libFLAC / libopus (BSD-style Licenses).
+   See _internal\*.dist-info\ for detailed package license files.
+   Full text: licenses/LGPL-2.1.txt
+
+5. Python
+   Copyright (c) 2001-2026 Python Software Foundation
+   License : Python Software Foundation License Version 2 (PSF-2.0)
+   Website : https://www.python.org/
+   Full text: licenses/PSF-2.0.txt
+
+6. Tcl/Tk (Tkinter)
+   Copyright (c) The Regents of the University of California,
+   Sun Microsystems, Inc., Scriptics Corporation, and other parties.
+   License : Tcl/Tk License (BSD-style)
+   Website : https://www.tcl-lang.org/
+   Full text: licenses/TCL-TK-LICENSE.txt
+
+--------------------------------------------------------------------------------
+External Online Services / APIs
+--------------------------------------------------------------------------------
+- MusicBrainz (https://musicbrainz.org/): Music metadata lookup.
+- AcoustID (https://acoustid.org/): Audio fingerprint lookup (non-commercial use).
+- Apple iTunes Search API: Album/track metadata lookup.
