@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RTGS v2.11 — 操作マニュアル（ビジュアルガイド）</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --accent: #0f766e;
+    --warn-bg: #fffbeb;
+    --warn-bd: #f59e0b;
+    --danger-bg: #ffcdd2;
+    --danger-fg: #b71c1c;
+    --win-bg: #f0f0f0;
+    --win-title: #ffffff;
+    --badge: #e11d48;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px 16px 48px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Yu Gothic UI", "Meiryo", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+  }
+  .container { max-width: 1140px; margin: 0 auto; }
+
+  /* Hero Header */
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%);
+    color: #fff;
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 25px; letter-spacing: -0.01em; }
+  .hero p { margin: 0 0 14px; color: #cbd5e1; max-width: 740px; font-size: 14px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .print-btn {
+    background: #fff;
+    color: #0f172a;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  .print-btn:hover { background: #e2e8f0; }
+
+  /* Section Cards */
+  .section {
+    background: var(--card);
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 22px 26px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    break-inside: avoid;
+  }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 14px;
+    font-size: 19px;
+    color: #0f172a;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 8px;
+  }
+  .sec-num {
+    background: var(--primary);
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* Callouts */
+  .callout {
+    border-left: 4px solid var(--warn-bd);
+    background: var(--warn-bg);
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 12px 0;
+    font-size: 13.5px;
+  }
+  .callout.info { border-left-color: var(--primary); background: #eff6ff; }
+  .callout strong { display: block; margin-bottom: 3px; }
+
+  /* Number Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--badge);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 800;
+    line-height: 1;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.35);
+    vertical-align: middle;
+    flex-shrink: 0;
+  }
+
+  /* Mockup Windows */
+  .mock-win {
+    background: var(--win-bg);
+    border: 1px solid #94a3b8;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(15,23,42,0.14);
+    font-size: 11.5px;
+    color: #111827;
+    margin: 12px 0 16px;
+    user-select: none;
+  }
+  .mock-titlebar {
+    background: var(--win-title);
+    border-bottom: 1px solid #e2e8f0;
+    padding: 5px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+  }
+  .mock-title-left { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+  .win-ctrls { display: flex; gap: 10px; color: #64748b; font-size: 12px; }
+  .mock-body { padding: 7px; }
+
+  .mock-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-bottom: 7px;
+  }
+  .w-btn {
+    background: #fdfdfd;
+    border: 1px solid #adadad;
+    border-radius: 3px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.04);
+  }
+  .w-btn.primary { border-color: #2563eb; background: #eff6ff; color: #1e40af; font-weight: 600; }
+  .w-btn.accent { border-color: #0d9488; background: #f0fdfa; color: #115e59; font-weight: 600; }
+  .w-input {
+    background: #fff;
+    border: 1px solid #94a3b8;
+    padding: 2px 6px;
+    font-size: 11px;
+    border-radius: 2px;
+    color: #334155;
+  }
+  .w-input.sunken { border-style: inset; background: #f8fafc; }
+  .w-prog {
+    width: 90px;
+    height: 14px;
+    background: #e2e8f0;
+    border: 1px solid #94a3b8;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .w-prog-fill { width: 68%; height: 100%; background: #16a34a; }
+
+  .mock-panes {
+    display: grid;
+    grid-template-columns: 44% 56%;
+    gap: 7px;
+  }
+  .w-group {
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 8px 6px 6px;
+    background: #f8fafc;
+  }
+  .w-group-title {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .w-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    font-size: 10.5px;
+  }
+  .w-table th {
+    background: #f1f5f9;
+    border-bottom: 1px solid #cbd5e1;
+    border-right: 1px solid #e2e8f0;
+    padding: 3px 5px;
+    text-align: left;
+    font-weight: 600;
+    color: #475569;
+  }
+  .w-table td {
+    padding: 3px 5px;
+    border-bottom: 1px solid #f1f5f9;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .w-row-sel { background: #0078d7; color: #fff; }
+  .w-cell-red { background: var(--danger-bg) !important; color: var(--danger-fg) !important; font-weight: 700; }
+
+  .w-action-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 7px 2px;
+    flex-wrap: wrap;
+  }
+  .w-play-col { display: flex; flex-direction: column; gap: 4px; }
+  .w-seek-row { display: flex; align-items: center; gap: 6px; font-size: 10.5px; font-variant-numeric: tabular-nums; }
+  .w-statusbar {
+    background: #e2e8f0;
+    border-top: 1px solid #cbd5e1;
+    padding: 3px 8px;
+    font-size: 10.5px;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+
+  .ref-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  .ref-table th, .ref-table td {
+    border: 1px solid #e2e8f0;
+    padding: 7px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .ref-table th { background: #f8fafc; font-weight: 700; color: #334155; }
+  .ref-table tr:nth-child(even) td { background: #fcfcfd; }
+
+  .kbd {
+    display: inline-block;
+    padding: 1px 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #1e293b;
+    background: #f1f5f9;
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+    box-shadow: 0 1px 0 #94a3b8;
+  }
+  code {
+    background: #f1f5f9;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: Consolas, monospace;
+    font-size: 12.5px;
+    color: #0f172a;
+  }
+  .step-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .step-card h4 { margin: 0 0 8px; font-size: 14.5px; color: var(--primary-dark); }
+  .step-card ol, .step-card ul { margin: 0; padding-left: 18px; font-size: 13px; }
+  .step-card li { margin-bottom: 4px; }
+
+  @media (max-width: 860px) {
+    .mock-panes { grid-template-columns: 1fr; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .no-print { display: none !important; }
+    .section { box-shadow: none; border-color: #cbd5e1; page-break-inside: avoid; }
+    .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <h1>RTGS (Re-Tagging-what-G-Stripped) v2.11 — 操作マニュアル</h1>
+      <p>
+        YouTube Music にアップロードした自身の音楽ファイルを Google Takeout でダウンロードした際、
+        ID3 などのタグ情報が引っぺがされて裸になってしまう現象の修復を支援する Windows ツールです。
+        同梱の <code>music uploads metadata.csv</code> を利用して、半自動で安全にタグを再付与します。
+      </p>
+      <div class="pills">
+        <span class="pill">Windows 10 / 11 (64-bit)</span>
+        <span class="pill">MP3 / M4A / MP4</span>
+        <span class="pill">8言語UI対応</span>
+        <span class="pill">13地域検索対応</span>
+        <span class="pill">GPL-2.0-or-later</span>
+      </div>
+    </div>
+    <button class="print-btn no-print" onclick="window.print()">印刷 / PDF保存</button>
+  </header>
+
+  <!-- 1. 概要・導入・注意事項 -->
+  <section class="section">
+    <h2 class="section-title"><span class="sec-num">1</span> 概要・導入方法・使用前のご注意</h2>
+    <div class="grid-3">
+      <div class="step-card">
+        <h4>できること</h4>
+        <ul>
+          <li>ファイル名と再生時間（尺）の照合により、欠落した<strong>曲名・アルバム名・アーティスト名</strong>を半自動で復元します。</li>
+          <li>別画面で MusicBrainz / iTunes / AcoustID による<strong>トラック番号・ディスク番号</strong>の再付与も支援します。</li>
+        </ul>
+      </div>
+      <div class="step-card">
+        <h4>起動・アンインストール</h4>
+        <ul>
+          <li><strong>起動：</strong><code>RTGS-v2.11-win64.zip</code> を解凍し、中の <code>RTGS.exe</code> を実行するだけです（インストール不要）。</li>
+          <li><strong>削除：</strong>解凍した <code>RTGS</code> フォルダごと削除してください（レジストリは汚しません）。</li>
+        </ul>
+      </div>
+      <div class="step-card">
+        <h4>安心のリセット機能</h4>
+        <ul>
+          <li>確定前の元タグ状態が音楽フォルダ内の <code>.tag_curator_state.json</code> に自動保存されます。</li>
+          <li>誤って書き込んでも「1曲リセット」「全リセット」で元の状態へ戻せます。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>使用前のご注意（バックアップと SmartScreen 警告について）</strong>
+      1）本ツールは音楽ファイル内部のタグを直接書き換えるため、<strong>作業前に音楽フォルダのバックアップを取ることを強く推奨</strong>します。<br>
+      2）未署名の個人製プログラムのため、初回起動時に「Windows によって PC が保護されました」と表示される場合があります。<strong>「詳細情報」&rarr;「実行」</strong> から起動できます（ソースコードは GitHub にて全公開しています）。
+    </div>
+  </section>
+
+  <!-- 2. メイン画面 GUI マップ -->
+  <section class="section">
+    <h2 class="section-title"><span class="sec-num">2</span> メイン画面の構成（GUIマップ）</h2>
+    <p style="margin:0 0 10px; font-size:13.5px; color:var(--muted);">
+      実際の画面レイアウト図です。赤色の番号バッジ <span class="badge">1</span>〜<span class="badge">17</span> は下の解説表と対応しています。
+    </p>
+
+    <div class="mock-win">
+      <div class="mock-titlebar">
+        <div class="mock-title-left">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#2563eb"/><path d="M9 17V7l9-2v10" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="7.5" cy="17" r="2.2" fill="#fff"/><circle cx="16.5" cy="15" r="2.2" fill="#fff"/></svg>
+          RTGS (Re-Tagging-what-G-Stripped) v2.11 - ID3タグ照合・確定ツール
+        </div>
+        <div class="win-ctrls">&mdash;&nbsp;&nbsp;&#9744;&nbsp;&nbsp;&#10005;</div>
+      </div>
+
+      <div class="mock-body">
+        <div class="mock-toolbar">
+          <span class="w-btn primary"><span class="badge">1</span> 1. CSVを指定</span>
+          <span class="w-input sunken" style="width:180px;">music uploads metadata.csv (1,240件)</span>
+          <span class="w-btn primary"><span class="badge">2</span> 2. 音楽フォルダを指定</span>
+          <span class="w-input sunken" style="width:170px;">MyMusic (空白 48 / 全320曲)</span>
+          <span class="badge">3</span>
+          <div class="w-prog"><div class="w-prog-fill"></div></div>
+          <div style="margin-left:auto; display:flex; gap:5px;">
+            <span class="w-btn"><span class="badge">4</span> 設定</span>
+            <span class="w-btn"><span class="badge">5</span> バージョン情報</span>
+          </div>
+        </div>
+
+        <div class="mock-panes">
+          <!-- 左ペイン -->
+          <div class="w-group">
+            <div class="w-group-title">
+              <span><span class="badge">6</span> 空白タグ（曲名/アルバム/アーティスト）ファイル一覧</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; font-size:10.5px;">
+              <span>対象: 48曲</span>
+              <span class="w-btn">先頭を選択</span>
+            </div>
+            <table class="w-table">
+              <thead>
+                <tr><th>ファイル名</th><th style="width:66px;text-align:center;">長さ</th><th style="width:110px;">空白項目</th></tr>
+              </thead>
+              <tbody>
+                <tr class="w-row-sel"><td>Midnight_Drive.mp3</td><td style="text-align:center;">03:45.120</td><td>曲名, アルバム, アーティスト</td></tr>
+                <tr><td>Blue_Horizon(1).mp3</td><td style="text-align:center;">04:12.500</td><td>アルバム, アーティスト</td></tr>
+                <tr><td>Summer_Echo.m4a</td><td style="text-align:center;">02:58.040</td><td>曲名, アルバム, アーティスト</td></tr>
+                <tr><td>Acoustic_Live.mp3</td><td style="text-align:center;">05:10.310</td><td>曲名, アルバム, アーティスト</td></tr>
+                <tr><td>Untitled_Track_09.mp3</td><td style="text-align:center;">03:22.880</td><td>曲名, アルバム, アーティスト</td></tr>
+                <tr><td>City_Lights_Remaster.mp3</td><td style="text-align:center;">04:01.005</td><td>アルバム</td></tr>
+                <tr><td>Rainy_Cafe.mp3</td><td style="text-align:center;">03:33.740</td><td>曲名, アルバム, アーティスト</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 右ペイン -->
+          <div style="display:flex; flex-direction:column; gap:5px;">
+            <div class="w-group">
+              <div class="w-group-title">
+                <span><span class="badge">7</span> CSVファイルから抽出した候補</span>
+                <span style="color:#b71c1c; font-weight:600; font-size:10px;">赤セル = 同尺差かつ高一致率の競合あり</span>
+              </div>
+              <div style="display:flex; gap:5px; align-items:center; margin-bottom:4px;">
+                <span style="font-size:10.5px;">絞り込み:</span>
+                <span class="w-input" style="flex:1;">&nbsp;</span>
+                <span class="w-btn">全CSVから検索</span>
+              </div>
+              <table class="w-table">
+                <thead>
+                  <tr><th>曲名</th><th>アルバム名</th><th>アーティスト名</th><th>長さ</th><th>一致率</th><th>尺差</th></tr>
+                </thead>
+                <tbody>
+                  <tr class="w-row-sel">
+                    <td class="w-cell-red">Midnight Drive</td><td>Night City EP</td><td>Neon Wave</td><td>03:45.132</td><td class="w-cell-red">100%</td><td class="w-cell-red">0.012s</td>
+                  </tr>
+                  <tr>
+                    <td class="w-cell-red">Midnight Drive</td><td>Best Collection</td><td>Neon Wave</td><td>03:45.132</td><td class="w-cell-red">100%</td><td class="w-cell-red">0.012s</td>
+                  </tr>
+                  <tr>
+                    <td>Midnight Drive (Live)</td><td>Tour 2022</td><td>Neon Wave</td><td>04:02.000</td><td>79%</td><td>16.880s</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="w-action-bar">
+              <div style="display:flex; gap:4px; flex-wrap:wrap;">
+                <span class="w-btn primary"><span class="badge">8</span> 確定 (Enter)</span>
+                <span class="w-btn"><span class="badge">9</span> 保留 (Esc)</span>
+                <span class="w-btn accent"><span class="badge">10</span> 一括確定</span>
+              </div>
+              <div class="w-play-col">
+                <div style="display:flex; gap:4px; align-items:center;">
+                  <span class="badge">11</span>
+                  <span class="w-btn">&gt; 再生 (Space)</span>
+                  <span class="w-btn">停止</span>
+                  <span class="w-btn">&gt;&gt; +15秒</span>
+                </div>
+                <div class="w-seek-row">
+                  <span class="badge">12</span>
+                  <svg width="160" height="16" viewBox="0 0 160 16">
+                    <rect x="2" y="6" width="156" height="4" rx="2" fill="#cbd5e1"/>
+                    <rect x="2" y="6" width="58" height="4" rx="2" fill="#2563eb"/>
+                    <rect x="55" y="1" width="9" height="14" rx="2" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"/>
+                  </svg>
+                  <span>01:18 / 03:45</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="w-group">
+              <div class="w-group-title"><span><span class="badge">13</span> 確定済みファイル</span></div>
+              <table class="w-table" style="margin-bottom:5px;">
+                <thead>
+                  <tr><th>ファイル名</th><th>曲名</th><th>アルバム名</th><th>アーティスト名</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Sunset_Road.mp3</td><td>Sunset Road</td><td>Coastal Drive</td><td>Blue Horizon</td></tr>
+                </tbody>
+              </table>
+              <div style="display:flex; justify-content:space-between; gap:5px; flex-wrap:wrap;">
+                <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                  <span class="w-btn"><span class="badge">14</span> 選択した確定ファイルのタグをリセット</span>
+                  <span class="w-btn"><span class="badge">15</span> 確定ファイルすべてのタグをリセット</span>
+                </div>
+                <span class="w-btn primary"><span class="badge">16</span> トラック番号付与</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="w-statusbar">
+        <span class="badge">17</span>
+        <span>抽出完了: 空白 48曲 / 確定済 1曲</span>
+      </div>
+    </div>
+
+    <table class="ref-table">
+      <thead>
+        <tr><th style="width:52px;">番号</th><th style="width:230px;">画面要素</th><th>機能・動作の説明</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="badge">1</span></td><td><strong>1. CSVを指定</strong></td><td>Google Takeout の <code>music uploads metadata.csv</code> を読み込みます（UTF-8 / Shift-JIS 自動判別）。</td></tr>
+        <tr><td><span class="badge">2</span></td><td><strong>2. 音楽フォルダを指定</strong></td><td>指定フォルダ内の <code>.mp3</code> / <code>.m4a</code> / <code>.mp4</code> を8並列で高速スキャンし、3タグに空白がある曲を抽出します。</td></tr>
+        <tr><td><span class="badge">3</span></td><td><strong>進捗バー</strong></td><td>スキャン、一括確定、全リセットの進行状況を表示します。</td></tr>
+        <tr><td><span class="badge">4</span> <span class="badge">5</span></td><td><strong>設定 / バージョン情報</strong></td><td>表示言語・検索優先地域・AcoustID キーの設定、および GPL-2.0 / サードパーティライセンスの確認ができます。</td></tr>
+        <tr><td><span class="badge">6</span></td><td><strong>空白タグファイル一覧</strong></td><td>修復対象の曲一覧です。<code>先頭を選択</code> ボタンで1行目へすぐ戻れます。</td></tr>
+        <tr><td><span class="badge">7</span></td><td><strong>CSVから抽出した候補</strong></td><td>ファイル名の一致率と再生時間の差（尺差）で候補をランク付けします。<strong>赤セル警告</strong>は、同尺差・高一致率の別候補（ベスト盤等）が複数ある印です。</td></tr>
+        <tr><td><span class="badge">8</span></td><td><strong>確定 (<span class="kbd">Enter</span>)</strong></td><td>選択中の候補の「曲名・アルバム名・アーティスト名」をファイルへ書き込み、<span class="badge">13</span> へ移動します。</td></tr>
+        <tr><td><span class="badge">9</span></td><td><strong>保留 (<span class="kbd">Esc</span>)</strong></td><td>判断を保留し、その曲を左一覧の一番下へ送ります。</td></tr>
+        <tr><td><span class="badge">10</span></td><td><strong>一括確定</strong></td><td>条件を満たす安全な曲だけを自動でまとめて確定します（処理中は <code>一括停止</code> ボタンになります）。</td></tr>
+        <tr><td><span class="badge">11</span> <span class="badge">12</span></td><td><strong>再生コントロール &amp; シークバー</strong></td><td>アプリ内で曲を視聴できます（<span class="kbd">Space</span> で再生/停止、<code>+15秒</code> スキップ、シークバーのクリック/ドラッグで任意位置へ移動）。</td></tr>
+        <tr><td><span class="badge">13</span>〜<span class="badge">15</span></td><td><strong>確定済み ＆ リセット</strong></td><td>確定済み曲の1曲リセット／全曲一括リセットを行い、編集前のタグ状態へ戻して左一覧の末尾へ戻します。</td></tr>
+        <tr><td><span class="badge">16</span></td><td><strong>トラック番号付与</strong></td><td>3タグが確定済みの曲に対して、ネット検索でトラック番号・ディスク番号を付与する別画面を開きます。</td></tr>
+        <tr><td><span class="badge">17</span></td><td><strong>ステータスバー</strong></td><td>現在の処理件数、再生位置、エラーなどをリアルタイムに表示します。</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 3. 一括確定・設定・ショートカット -->
+  <section class="section">
+    <h2 class="section-title"><span class="sec-num">3</span> 一括確定と設定画面の使い方</h2>
+
+    <div class="grid-2">
+      <div>
+        <h3 style="margin:0 0 6px; font-size:15px;">手順A：安全な「一括確定」</h3>
+        <p style="margin:0 0 8px; font-size:13px;">
+          <strong>「一括確定」</strong>を押すと条件設定が開きます。先頭候補が条件を満たし、<strong>かつ同じ尺差・高一致率の競合候補が1件だけのとき</strong>に自動確定します。ベスト盤等で複数候補が赤く競合する曲は自動で「保留」になるため安心です。
+        </p>
+        <div class="mock-win" style="max-width:340px;">
+          <div class="mock-titlebar">
+            <div class="mock-title-left">一括確定の条件設定</div>
+            <div class="win-ctrls">&#10005;</div>
+          </div>
+          <div class="mock-body" style="padding:12px;">
+            <div style="display:grid; grid-template-columns:1fr auto; gap:8px; align-items:center; margin-bottom:12px;">
+              <span>尺差 (&lt; 秒):</span><span class="w-input" style="width:70px;text-align:right;">0.09</span>
+              <span>曲名の一致率 (&gt;= %):</span><span class="w-input" style="width:70px;text-align:right;">90</span>
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:6px;">
+              <span class="w-btn primary">実行</span>
+              <span class="w-btn">キャンセル</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="margin:0 0 6px; font-size:15px;">手順B：言語・検索地域・AcoustID設定</h3>
+        <p style="margin:0 0 8px; font-size:13px;">
+          「表示言語」と「検索する国・地域」は独立して設定できます（変更後はアプリ再起動で反映）。
+          AcoustID を使う場合は、AcoustID の「My Applications」でアプリ登録して発行される <strong>アプリ用 API Key（Application API Key）</strong> を入力してください。
+        </p>
+        <div class="mock-win" style="max-width:420px;">
+          <div class="mock-titlebar">
+            <div class="mock-title-left">設定（言語・検索地域・API）</div>
+            <div class="win-ctrls">&#10005;</div>
+          </div>
+          <div class="mock-body" style="padding:12px;">
+            <div style="display:grid; grid-template-columns:auto 1fr; gap:8px; align-items:center; margin-bottom:8px;">
+              <span>表示言語:</span><span class="w-input" style="display:flex;justify-content:space-between;"><span>日本語 (ja)</span><span>&#9662;</span></span>
+              <span>検索する国・地域:</span><span class="w-input" style="display:flex;justify-content:space-between;"><span>JP - 日本</span><span>&#9662;</span></span>
+              <span>AcoustID:</span><span><span class="w-btn accent">AcoustID設定（有効）</span></span>
+            </div>
+            <div style="font-size:10px; color:#64748b; margin-bottom:10px;">トラック番号取得時に優先検索するストア・リリース地域（MusicBrainz / iTunes）</div>
+            <div style="display:flex; justify-content:flex-end; gap:6px;">
+              <span class="w-btn primary">保存</span>
+              <span class="w-btn">キャンセル</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout info" style="margin-top:6px;">
+      <strong>メイン画面のキーボードショートカット</strong>
+      「絞り込み」欄に入力中でないとき：<span class="kbd">Space</span> 再生 / 停止 &nbsp;|&nbsp; <span class="kbd">Enter</span> 選択中の候補で確定 &nbsp;|&nbsp; <span class="kbd">Esc</span> 保留して最下部へ移動
+    </div>
+  </section>
+
+  <!-- 4. トラック番号付与画面 -->
+  <section class="section">
+    <h2 class="section-title"><span class="sec-num">4</span> トラック番号付与画面の使い方</h2>
+    <p style="margin:0 0 10px; font-size:13.5px;">
+      フォルダ内から<strong>「曲名・アルバム名・アーティスト名の3つが確定済み」かつ「トラック番号が未設定」</strong>の曲だけを自動抽出し、アルバム名順で表示します。
+    </p>
+
+    <div class="mock-win">
+      <div class="mock-titlebar">
+        <div class="mock-title-left">RTGS - トラック番号付与</div>
+        <div class="win-ctrls">&mdash;&nbsp;&nbsp;&#9744;&nbsp;&nbsp;&#10005;</div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-toolbar">
+          <span class="w-input sunken">フォルダ: MyMusic</span>
+          <span class="w-input sunken">検索地域: JP</span>
+          <span class="w-btn">再スキャン</span>
+          <span class="w-btn accent">AcoustID設定（有効）</span>
+          <div class="w-prog"><div class="w-prog-fill" style="width:45%;"></div></div>
+        </div>
+
+        <div class="mock-panes">
+          <div class="w-group">
+            <div class="w-group-title"><span>3タグ確定済みの曲一覧（トラック未設定）</span><span>対象: 12曲</span></div>
+            <table class="w-table">
+              <thead><tr><th>アルバム名</th><th>曲名</th><th>アーティスト名</th><th>ファイル名</th></tr></thead>
+              <tbody>
+                <tr><td>Coastal Drive</td><td>Ocean Breeze</td><td>Blue Horizon</td><td>Ocean_Breeze.mp3</td></tr>
+                <tr><td>Night City EP</td><td>Neon Lights</td><td>Neon Wave</td><td>Neon_Lights.mp3</td></tr>
+                <tr><td>Night City EP</td><td>Starlight</td><td>Neon Wave</td><td>Starlight.mp3</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:5px;">
+            <div class="w-group">
+              <div class="w-group-title"><span>トラック番号が確定した曲一覧</span><span>確定: 2曲</span></div>
+              <table class="w-table">
+                <thead><tr><th>曲名</th><th>アルバム名</th><th>アーティスト名</th><th>トラック</th><th>ディスク</th></tr></thead>
+                <tbody>
+                  <tr><td>Sunset Road</td><td>Coastal Drive</td><td>Blue Horizon</td><td style="text-align:center;">3/12</td><td style="text-align:center;">1/1</td></tr>
+                  <tr><td>Midnight Drive</td><td>Night City EP</td><td>Neon Wave</td><td style="text-align:center;">1/6</td><td style="text-align:center;">1/1</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; padding:2px;">
+              <span class="w-btn primary">開始</span>
+              <span class="w-btn">選択したトラック番号を削除</span>
+            </div>
+
+            <div class="w-group">
+              <div class="w-group-title"><span>トラック番号を確定できなかった曲一覧</span><span>未確定: 1曲</span></div>
+              <table class="w-table" style="margin-bottom:6px;">
+                <thead><tr><th>曲名</th><th>アルバム名</th><th>アーティスト名</th></tr></thead>
+                <tbody>
+                  <tr class="w-row-sel"><td>Demo Sketch 01</td><td>Private Tape</td><td>Indie Artist</td></tr>
+                </tbody>
+              </table>
+              <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap; font-size:10.5px;">
+                <span>トラック:</span><span class="w-input" style="width:32px;text-align:right;">4</span>
+                <span>/ 総数:</span><span class="w-input" style="width:32px;text-align:right;">10</span>
+                <span>ディスク(任意):</span><span class="w-input" style="width:28px;text-align:right;">1</span>
+                <span>/ 総ディスク:</span><span class="w-input" style="width:28px;text-align:right;">1</span>
+                <span class="w-btn primary" style="margin-left:auto;">手動確定 (Enter)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="w-statusbar">処理中: 3/15 (確定 2曲 / 未確定 1曲)</div>
+    </div>
+
+    <!-- 5段階検索フロー SVG -->
+    <p style="margin:12px 0 6px; font-size:13px; font-weight:700; color:#334155;">トラック番号 自動検索パイプライン（レート制限保護付き・5段階）</p>
+    <svg viewBox="0 0 1040 82" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+        </marker>
+      </defs>
+      <rect x="4" y="10" width="180" height="62" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+      <text x="94" y="33" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">0. 既取得プール照合</text>
+      <text x="94" y="52" text-anchor="middle" font-size="10" fill="#047857">通信ゼロ / 主リリース統一</text>
+
+      <line x1="184" y1="41" x2="212" y2="41" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <rect x="216" y="10" width="180" height="62" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+      <text x="306" y="33" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af">1. MusicBrainz API</text>
+      <text x="306" y="52" text-anchor="middle" font-size="10" fill="#1d4ed8">選択地域・XW盤を優先</text>
+
+      <line x1="396" y1="41" x2="424" y2="41" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <rect x="428" y="10" width="180" height="62" rx="8" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+      <text x="518" y="33" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3730a3">2. iTunes Search API</text>
+      <text x="518" y="52" text-anchor="middle" font-size="10" fill="#4338ca">選択国 &rarr; USフォールバック</text>
+
+      <line x1="608" y1="41" x2="636" y2="41" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <rect x="640" y="10" width="180" height="62" rx="8" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
+      <text x="730" y="33" text-anchor="middle" font-size="11.5" font-weight="700" fill="#854d0e">3. 代表曲から逆引き</text>
+      <text x="730" y="52" text-anchor="middle" font-size="10" fill="#a16207">曲名検索で親アルバム特定</text>
+
+      <line x1="820" y1="41" x2="848" y2="41" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <rect x="852" y="10" width="184" height="62" rx="8" fill="#fdf2f8" stroke="#ec4899" stroke-width="1.5"/>
+      <text x="944" y="33" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9d174d">4. AcoustID（任意）</text>
+      <text x="944" y="52" text-anchor="middle" font-size="10" fill="#be185d">fpcalc 波形指紋で照合</text>
+    </svg>
+
+    <div class="callout" style="margin-top:12px;">
+      <strong>精度に関するご注意 ＆ 手動入力のコツ</strong>
+      再発盤・ライブ版・インディーズ・個人アップロード音源などでは、別の盤の番号になったり未確定になる場合があります（<strong>精度は期待しないでください</strong>）。<br>
+      未確定の曲は、右下の欄で <code>トラック番号</code> を入れて <span class="kbd">Enter</span> を押すと確定でき、<code>総数</code> と <code>ディスク</code> の値は同じアルバムの連続入力がしやすいようそのまま残ります。
+    </div>
+  </section>
+
+  <!-- 5. FAQ -->
+  <section class="section">
+    <h2 class="section-title"><span class="sec-num">5</span> よくある質問（FAQ）</h2>
+    <table class="ref-table">
+      <tbody>
+        <tr>
+          <th style="width:290px;">M4A / MP4 を再生すると外部アプリが開く</th>
+          <td>内蔵エンジン（pygame-ce）が AAC/M4A 再生に対応していない環境では、自動的に Windows 標準の再生ソフトで開く安全仕様です（外部再生時は停止ボタン・シークバーは連動しません）。</td>
+        </tr>
+        <tr>
+          <th>AcoustID で「API Key が無効」と表示される</th>
+          <td>「Your account」の個人用 User API Key ではなく、acoustid.org の <strong>「My Applications」でアプリ登録して発行される「Application API Key」</strong> を入力してください。</td>
+        </tr>
+        <tr>
+          <th>音楽フォルダに <code>.tag_curator_state.json</code> ができた</th>
+          <td>作業途中の順番や、リセット機能で元に戻すためのタグ情報を保存しているファイルです。タグ修復が完全に終わったら削除して構いません。</td>
+        </tr>
+        <tr>
+          <th>メイン画面のリセットでトラック番号も消える？</th>
+          <td>いいえ。メイン画面のリセットは「曲名・アルバム名・アーティスト名」を元に戻します。トラック番号を消したい場合は「トラック番号付与」画面の <strong>選択したトラック番号を削除</strong> をお使いください。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>
+</body>
+</html>

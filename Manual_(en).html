@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RTGS v2.11 — User Manual (Visual GUI Guide)</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --accent: #0f766e;
+    --warn-bg: #fffbeb;
+    --warn-bd: #f59e0b;
+    --danger-bg: #ffcdd2;
+    --danger-fg: #b71c1c;
+    --win-bg: #f0f0f0;
+    --win-title: #ffffff;
+    --badge: #e11d48;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px 16px 48px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .container { max-width: 1140px; margin: 0 auto; }
+
+  /* Hero Header */
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%);
+    color: #fff;
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.01em; }
+  .hero p { margin: 0 0 14px; color: #cbd5e1; max-width: 740px; font-size: 14.5px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .print-btn {
+    background: #fff;
+    color: #0f172a;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  .print-btn:hover { background: #e2e8f0; }
+
+  /* Section Cards (Slide-friendly) */
+  .section {
+    background: var(--card);
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 22px 26px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    break-inside: avoid;
+  }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 14px;
+    font-size: 19px;
+    color: #0f172a;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 8px;
+  }
+  .sec-num {
+    background: var(--primary);
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* Callouts */
+  .callout {
+    border-left: 4px solid var(--warn-bd);
+    background: var(--warn-bg);
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 12px 0;
+    font-size: 13.5px;
+  }
+  .callout.info { border-left-color: var(--primary); background: #eff6ff; }
+  .callout.danger { border-left-color: #dc2626; background: #fef2f2; }
+  .callout strong { display: block; margin-bottom: 3px; }
+
+  /* Number Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--badge);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 800;
+    line-height: 1;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.35);
+    vertical-align: middle;
+    flex-shrink: 0;
+  }
+  .badge.blue { background: #2563eb; }
+  .badge.teal { background: #0d9488; }
+
+  /* Mockup Windows (Windows 11 Desktop App Style) */
+  .mock-win {
+    background: var(--win-bg);
+    border: 1px solid #94a3b8;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(15,23,42,0.14);
+    font-size: 11.5px;
+    color: #111827;
+    margin: 12px 0 16px;
+    user-select: none;
+  }
+  .mock-titlebar {
+    background: var(--win-title);
+    border-bottom: 1px solid #e2e8f0;
+    padding: 5px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+  }
+  .mock-title-left { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+  .win-ctrls { display: flex; gap: 10px; color: #64748b; font-size: 12px; }
+  .mock-body { padding: 7px; }
+
+  .mock-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-bottom: 7px;
+  }
+  .w-btn {
+    background: #fdfdfd;
+    border: 1px solid #adadad;
+    border-radius: 3px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.04);
+  }
+  .w-btn.primary { border-color: #2563eb; background: #eff6ff; color: #1e40af; font-weight: 600; }
+  .w-btn.accent { border-color: #0d9488; background: #f0fdfa; color: #115e59; font-weight: 600; }
+  .w-input {
+    background: #fff;
+    border: 1px solid #94a3b8;
+    padding: 2px 6px;
+    font-size: 11px;
+    border-radius: 2px;
+    color: #334155;
+  }
+  .w-input.sunken { border-style: inset; background: #f8fafc; }
+  .w-prog {
+    width: 90px;
+    height: 14px;
+    background: #e2e8f0;
+    border: 1px solid #94a3b8;
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+  }
+  .w-prog-fill { width: 68%; height: 100%; background: #16a34a; }
+
+  .mock-panes {
+    display: grid;
+    grid-template-columns: 44% 56%;
+    gap: 7px;
+  }
+  .w-group {
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 8px 6px 6px;
+    position: relative;
+    background: #f8fafc;
+  }
+  .w-group-title {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .w-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    font-size: 10.5px;
+  }
+  .w-table th {
+    background: #f1f5f9;
+    border-bottom: 1px solid #cbd5e1;
+    border-right: 1px solid #e2e8f0;
+    padding: 3px 5px;
+    text-align: left;
+    font-weight: 600;
+    color: #475569;
+  }
+  .w-table td {
+    padding: 3px 5px;
+    border-bottom: 1px solid #f1f5f9;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .w-row-sel { background: #0078d7; color: #fff; }
+  .w-cell-red { background: var(--danger-bg) !important; color: var(--danger-fg) !important; font-weight: 700; }
+
+  .w-action-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 7px 2px;
+    flex-wrap: wrap;
+  }
+  .w-play-col { display: flex; flex-direction: column; gap: 4px; }
+  .w-seek-row { display: flex; align-items: center; gap: 6px; font-size: 10.5px; font-variant-numeric: tabular-nums; }
+  .w-statusbar {
+    background: #e2e8f0;
+    border-top: 1px solid #cbd5e1;
+    padding: 3px 8px;
+    font-size: 10.5px;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Grid helpers */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+
+  /* Reference Table */
+  .ref-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  .ref-table th, .ref-table td {
+    border: 1px solid #e2e8f0;
+    padding: 7px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .ref-table th { background: #f8fafc; font-weight: 700; color: #334155; }
+  .ref-table tr:nth-child(even) td { background: #fcfcfd; }
+
+  .kbd {
+    display: inline-block;
+    padding: 1px 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #1e293b;
+    background: #f1f5f9;
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+    box-shadow: 0 1px 0 #94a3b8;
+  }
+  code {
+    background: #f1f5f9;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: Consolas, monospace;
+    font-size: 12.5px;
+    color: #0f172a;
+  }
+  .step-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .step-card h4 { margin: 0 0 8px; font-size: 14.5px; color: var(--primary-dark); }
+  .step-card ol, .step-card ul { margin: 0; padding-left: 18px; font-size: 13px; }
+  .step-card li { margin-bottom: 4px; }
+
+  @media (max-width: 860px) {
+    .mock-panes { grid-template-columns: 1fr; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .no-print { display: none !important; }
+    .section { box-shadow: none; border-color: #cbd5e1; page-break-inside: avoid; }
+    .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <h1>RTGS (Re-Tagging-what-G-Stripped) v2.11 — User Manual</h1>
+      <p>
+        A semi-automatic audio tag recovery tool for Windows that restores stripped ID3 / MP4 metadata
+        from Google Takeout YouTube Music exports using <code>music uploads metadata.csv</code>,
+        with built-in audio preview, safe rollback, and online track number lookup.
+      </p>
+      <div class="pills">
+        <span class="pill">Windows 10 / 11 (64-bit)</span>
+        <span class="pill">MP3 / M4A / MP4</span>
+        <span class="pill">8 UI Languages</span>
+        <span class="pill">13 Store Regions</span>
+        <span class="pill">GPL-2.0-or-later</span>
+      </div>
+    </div>
+    <button class="print-btn no-print" onclick="window.print()">Print / Save PDF</button>
+  </header>
+
+  <!-- 1. BEFORE YOU START & INSTALL -->
+  <section class="section">
+    <h2 class="section-title"><span class="sec-num">1</span> Overview, Requirements &amp; Important Notices</h2>
+    <div class="grid-3">
+      <div class="step-card">
+        <h4>What It Repairs</h4>
+        <ul>
+          <li>Restores missing <strong>Title</strong>, <strong>Album</strong>, and <strong>Artist</strong> tags using filename similarity &amp; exact audio duration matching.</li>
+          <li>Optional secondary window looks up <strong>Track #</strong> and <strong>Disc #</strong> via MusicBrainz, iTunes &amp; AcoustID.</li>
+        </ul>
+      </div>
+      <div class="step-card">
+        <h4>Installation &amp; Uninstall</h4>
+        <ul>
+          <li><strong>Install:</strong> Extract <code>RTGS-v2.11-win64.zip</code> and run <code>RTGS.exe</code>. No installer or registry edits.</li>
+          <li><strong>Uninstall:</strong> Delete the extracted <code>RTGS</code> folder (and optionally <code>.tag_curator_state.json</code> inside music folders).</li>
+        </ul>
+      </div>
+      <div class="step-card">
+        <h4>Safety &amp; Rollback</h4>
+        <ul>
+          <li>Original tags are snapshotted in <code>.tag_curator_state.json</code> inside your music folder.</li>
+          <li>You can revert individual tracks or all confirmed tracks back to their original state anytime.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>Backup Recommendation &amp; Windows SmartScreen Notice</strong>
+      1) Although RTGS provides full tag rollback, please <strong>back up your music folder</strong> before batch editing.<br>
+      2) Because <code>RTGS.exe</code> is an unsigned open-source binary, Windows SmartScreen may display <em>"Windows protected your PC"</em> on first launch. Click <strong>More info &rarr; Run anyway</strong> to start.
+    </div>
+  </section>
+
+  <!-- 2. MAIN WINDOW GUI MAP -->
+  <section class="section">
+    <h2 class="section-title"><span class="sec-num">2</span> Main Window GUI Map</h2>
+    <p style="margin:0 0 10px; font-size:13.5px; color:var(--muted);">
+      Visual layout of the main window. Numbered red badges <span class="badge">1</span>&ndash;<span class="badge">17</span> correspond to the reference table below.
+    </p>
+
+    <div class="mock-win">
+      <div class="mock-titlebar">
+        <div class="mock-title-left">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#2563eb"/><path d="M9 17V7l9-2v10" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="7.5" cy="17" r="2.2" fill="#fff"/><circle cx="16.5" cy="15" r="2.2" fill="#fff"/></svg>
+          RTGS (Re-Tagging-what-G-Stripped) v2.11 - ID3 Tag Curation Tool
+        </div>
+        <div class="win-ctrls">&mdash;&nbsp;&nbsp;&#9744;&nbsp;&nbsp;&#10005;</div>
+      </div>
+
+      <div class="mock-body">
+        <!-- Toolbar -->
+        <div class="mock-toolbar">
+          <span class="w-btn primary"><span class="badge">1</span> 1. Select CSV</span>
+          <span class="w-input sunken" style="width:185px;">music uploads metadata.csv (1,240 items)</span>
+          <span class="w-btn primary"><span class="badge">2</span> 2. Music Folder</span>
+          <span class="w-input sunken" style="width:175px;">MyMusic (48 blank / 320 total)</span>
+          <span class="badge">3</span>
+          <div class="w-prog"><div class="w-prog-fill"></div></div>
+          <div style="margin-left:auto; display:flex; gap:5px;">
+            <span class="w-btn"><span class="badge">4</span> Settings</span>
+            <span class="w-btn"><span class="badge">5</span> About</span>
+          </div>
+        </div>
+
+        <!-- Two Panes -->
+        <div class="mock-panes">
+          <!-- Left Pane -->
+          <div class="w-group">
+            <div class="w-group-title">
+              <span><span class="badge">6</span> Files with Missing Tags (Title / Album / Artist)</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; font-size:10.5px;">
+              <span>Target: 48</span>
+              <span class="w-btn">Select Top</span>
+            </div>
+            <table class="w-table">
+              <thead>
+                <tr><th>File Name</th><th style="width:66px;text-align:center;">Length</th><th style="width:105px;">Missing</th></tr>
+              </thead>
+              <tbody>
+                <tr class="w-row-sel"><td>Midnight_Drive.mp3</td><td style="text-align:center;">03:45.120</td><td>Title, Album, Artist</td></tr>
+                <tr><td>Blue_Horizon(1).mp3</td><td style="text-align:center;">04:12.500</td><td>Album, Artist</td></tr>
+                <tr><td>Summer_Echo.m4a</td><td style="text-align:center;">02:58.040</td><td>Title, Album, Artist</td></tr>
+                <tr><td>Acoustic_Live.mp3</td><td style="text-align:center;">05:10.310</td><td>Title, Album, Artist</td></tr>
+                <tr><td>Untitled_Track_09.mp3</td><td style="text-align:center;">03:22.880</td><td>Title, Album, Artist</td></tr>
+                <tr><td>City_Lights_Remaster.mp3</td><td style="text-align:center;">04:01.005</td><td>Album</td></tr>
+                <tr><td>Rainy_Cafe.mp3</td><td style="text-align:center;">03:33.740</td><td>Title, Album, Artist</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Right Pane -->
+          <div style="display:flex; flex-direction:column; gap:5px;">
+            <!-- Candidates -->
+            <div class="w-group">
+              <div class="w-group-title">
+                <span><span class="badge">7</span> Candidates from CSV</span>
+                <span style="color:#b71c1c; font-weight:600; font-size:10px;">Red cells = Same duration diff &amp; high match conflict</span>
+              </div>
+              <div style="display:flex; gap:5px; align-items:center; margin-bottom:4px;">
+                <span style="font-size:10.5px;">Filter:</span>
+                <span class="w-input" style="flex:1;">&nbsp;</span>
+                <span class="w-btn">Search All CSV</span>
+              </div>
+              <table class="w-table">
+                <thead>
+                  <tr><th>Title</th><th>Album</th><th>Artist</th><th>Length</th><th>Match</th><th>Diff</th></tr>
+                </thead>
+                <tbody>
+                  <tr class="w-row-sel">
+                    <td class="w-cell-red">Midnight Drive</td><td>Night City EP</td><td>Neon Wave</td><td>03:45.132</td><td class="w-cell-red">100%</td><td class="w-cell-red">0.012s</td>
+                  </tr>
+                  <tr>
+                    <td class="w-cell-red">Midnight Drive</td><td>Best Collection</td><td>Neon Wave</td><td>03:45.132</td><td class="w-cell-red">100%</td><td class="w-cell-red">0.012s</td>
+                  </tr>
+                  <tr>
+                    <td>Midnight Drive (Live)</td><td>Tour 2022</td><td>Neon Wave</td><td>04:02.000</td><td>79%</td><td>16.880s</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Action Bar + Seek Bar -->
+            <div class="w-action-bar">
+              <div style="display:flex; gap:4px; flex-wrap:wrap;">
+                <span class="w-btn primary"><span class="badge">8</span> Confirm (Enter)</span>
+                <span class="w-btn"><span class="badge">9</span> Hold (Esc)</span>
+                <span class="w-btn accent"><span class="badge">10</span> Batch Confirm</span>
+              </div>
+              <div class="w-play-col">
+                <div style="display:flex; gap:4px; align-items:center;">
+                  <span class="badge">11</span>
+                  <span class="w-btn">&gt; Play (Space)</span>
+                  <span class="w-btn">Stop</span>
+                  <span class="w-btn">&gt;&gt; +15s</span>
+                </div>
+                <div class="w-seek-row">
+                  <span class="badge">12</span>
+                  <svg width="160" height="16" viewBox="0 0 160 16">
+                    <rect x="2" y="6" width="156" height="4" rx="2" fill="#cbd5e1"/>
+                    <rect x="2" y="6" width="58" height="4" rx="2" fill="#2563eb"/>
+                    <rect x="55" y="1" width="9" height="14" rx="2" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"/>
+                  </svg>
+                  <span>01:18 / 03:45</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Confirmed -->
+            <div class="w-group">
+              <div class="w-group-title"><span><span class="badge">13</span> Confirmed Files</span></div>
+              <table class="w-table" style="margin-bottom:5px;">
+                <thead>
+                  <tr><th>File Name</th><th>Title</th><th>Album</th><th>Artist</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Sunset_Road.mp3</td><td>Sunset Road</td><td>Coastal Drive</td><td>Blue Horizon</td></tr>
+                </tbody>
+              </table>
+              <div style="display:flex; justify-content:space-between; gap:5px; flex-wrap:wrap;">
+                <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                  <span class="w-btn"><span class="badge">14</span> Reset Selected Tags</span>
+                  <span class="w-btn"><span class="badge">15</span> Reset All Confirmed Tags</span>
+                </div>
+                <span class="w-btn primary"><span class="badge">16</span> Track Numbers</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="w-statusbar">
+        <span class="badge">17</span>
+        <span>Scan done: 48 blank / 1 confirmed</span>
+      </div>
+    </div>
+
+    <table class="ref-table">
+      <thead>
+        <tr><th style="width:52px;">#</th><th style="width:220px;">UI Element</th><th>Function &amp; Behavior</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="badge">1</span></td><td><strong>1. Select CSV</strong></td><td>Load <code>music uploads metadata.csv</code> (or compatible CSV with Title/Album/Artist/Duration). Auto-detects UTF-8 / Shift-JIS.</td></tr>
+        <tr><td><span class="badge">2</span></td><td><strong>2. Music Folder</strong></td><td>Scan folder in parallel (8 threads) for <code>.mp3</code>, <code>.m4a</code>, <code>.mp4</code> files missing any of the 3 basic tags. Restores saved state if present.</td></tr>
+        <tr><td><span class="badge">3</span></td><td><strong>Progress Bar</strong></td><td>Displays real-time progress during folder scan, Batch Confirm, and Reset All operations.</td></tr>
+        <tr><td><span class="badge">4</span> <span class="badge">5</span></td><td><strong>Settings / About</strong></td><td>Configure UI language, lookup country/region, and optional AcoustID key; view GPL-2.0 &amp; third-party notices.</td></tr>
+        <tr><td><span class="badge">6</span></td><td><strong>Missing Tags List</strong></td><td>Files needing tags. <code>Select Top</code> jumps back to row 1.</td></tr>
+        <tr><td><span class="badge">7</span></td><td><strong>Candidates from CSV</strong></td><td>Ranks CSV rows by title match (%) and duration difference (s). <strong>Red cells</strong> warn when 2+ high-match candidates share the exact same duration difference (e.g., original album vs. compilation).</td></tr>
+        <tr><td><span class="badge">8</span></td><td><strong>Confirm (<span class="kbd">Enter</span>)</strong></td><td>Writes selected Title, Album, and Artist tags to the file and moves it to <span class="badge">13</span>.</td></tr>
+        <tr><td><span class="badge">9</span></td><td><strong>Hold (<span class="kbd">Esc</span>)</strong></td><td>Skips the file for now and sends it to the bottom of <span class="badge">6</span>.</td></tr>
+        <tr><td><span class="badge">10</span></td><td><strong>Batch Confirm</strong></td><td>Automatically confirms unambiguous matches meeting your thresholds (switches to <code>Stop Batch</code> while running).</td></tr>
+        <tr><td><span class="badge">11</span> <span class="badge">12</span></td><td><strong>Playback &amp; Seek Bar</strong></td><td>Preview audio directly in-app (<span class="kbd">Space</span> play/stop, <code>+15s</code> jump, or click/drag the seek bar to jump to any timestamp).</td></tr>
+        <tr><td><span class="badge">13</span>&ndash;<span class="badge">15</span></td><td><strong>Confirmed &amp; Reset</strong></td><td>Restore one selected file or all confirmed files back to their pre-edit tag snapshot and move them back to the bottom of <span class="badge">6</span>.</td></tr>
+        <tr><td><span class="badge">16</span></td><td><strong>Track Numbers</strong></td><td>Opens the Track Number Assignment window for files that already have Title, Album, and Artist tags.</td></tr>
+        <tr><td><span class="badge">17</span></td><td><strong>Status Bar</strong></td><td>Shows live counts, active song playback position, and error notifications.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 3. WORKFLOW & BATCH/SETTINGS DIALOGS -->
+  <section class="section">
+    <h2 class="section-title"><span class="sec-num">3</span> Workflow, Batch Confirm &amp; Settings</h2>
+
+    <div class="grid-2">
+      <!-- Batch Confirm Dialog Mock -->
+      <div>
+        <h3 style="margin:0 0 6px; font-size:15px;">Step A: Safe Batch Confirm</h3>
+        <p style="margin:0 0 8px; font-size:13px;">
+          Click <strong>Batch Confirm</strong> to process all files in the left list automatically.
+          A file is confirmed <strong>only if</strong> the top candidate meets both thresholds <strong>AND</strong> no other candidate has the exact same duration difference at &ge; Match %. Ambiguous conflicts (red-highlighted rows) are safely held for manual review.
+        </p>
+        <div class="mock-win" style="max-width:340px;">
+          <div class="mock-titlebar">
+            <div class="mock-title-left">Batch Confirm Settings</div>
+            <div class="win-ctrls">&#10005;</div>
+          </div>
+          <div class="mock-body" style="padding:12px;">
+            <div style="display:grid; grid-template-columns:1fr auto; gap:8px; align-items:center; margin-bottom:12px;">
+              <span>Duration diff (&lt; sec):</span><span class="w-input" style="width:70px;text-align:right;">0.09</span>
+              <span>Title match (&gt;= %):</span><span class="w-input" style="width:70px;text-align:right;">90</span>
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:6px;">
+              <span class="w-btn primary">Run</span>
+              <span class="w-btn">Cancel</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings Dialog Mock -->
+      <div>
+        <h3 style="margin:0 0 6px; font-size:15px;">Step B: Language, Region &amp; AcoustID</h3>
+        <p style="margin:0 0 8px; font-size:13px;">
+          UI Language and Search Country/Region are independent. Note: Changing language or region requires restarting RTGS.
+          For AcoustID, register an app on AcoustID and enter the <strong>Application API Key</strong> (from <em>My Applications</em>, not your personal User API Key).
+        </p>
+        <div class="mock-win" style="max-width:420px;">
+          <div class="mock-titlebar">
+            <div class="mock-title-left">Settings (Language / Region / API)</div>
+            <div class="win-ctrls">&#10005;</div>
+          </div>
+          <div class="mock-body" style="padding:12px;">
+            <div style="display:grid; grid-template-columns:auto 1fr; gap:8px; align-items:center; margin-bottom:8px;">
+              <span>UI Language:</span><span class="w-input" style="display:flex;justify-content:space-between;"><span>English (en)</span><span>&#9662;</span></span>
+              <span>Search Country / Region:</span><span class="w-input" style="display:flex;justify-content:space-between;"><span>US - United States</span><span>&#9662;</span></span>
+              <span>AcoustID:</span><span><span class="w-btn accent">AcoustID (Active)</span></span>
+            </div>
+            <div style="font-size:10px; color:#64748b; margin-bottom:10px;">Preferred store/release region for track number lookup (MusicBrainz / iTunes)</div>
+            <div style="display:flex; justify-content:flex-end; gap:6px;">
+              <span class="w-btn primary">Save</span>
+              <span class="w-btn">Cancel</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout info" style="margin-top:6px;">
+      <strong>Keyboard Shortcuts (Main Window)</strong>
+      When the Filter box is not focused: <span class="kbd">Space</span> Play / Stop &nbsp;|&nbsp; <span class="kbd">Enter</span> Confirm selected candidate &nbsp;|&nbsp; <span class="kbd">Esc</span> Hold (move to bottom).
+    </div>
+  </section>
+
+  <!-- 4. TRACK NUMBER WINDOW -->
+  <section class="section">
+    <h2 class="section-title"><span class="sec-num">4</span> Track Number Assignment Window</h2>
+    <p style="margin:0 0 10px; font-size:13.5px;">
+      Automatically filters files that have <strong>all 3 basic tags confirmed</strong> (Title, Album, Artist) and are <strong>missing a track number</strong>, sorted by album name.
+    </p>
+
+    <div class="mock-win">
+      <div class="mock-titlebar">
+        <div class="mock-title-left">RTGS - Track Number Assignment</div>
+        <div class="win-ctrls">&mdash;&nbsp;&nbsp;&#9744;&nbsp;&nbsp;&#10005;</div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-toolbar">
+          <span class="w-input sunken">Folder: MyMusic</span>
+          <span class="w-input sunken">Region: US</span>
+          <span class="w-btn">Rescan</span>
+          <span class="w-btn accent">AcoustID (Active)</span>
+          <div class="w-prog"><div class="w-prog-fill" style="width:45%;"></div></div>
+        </div>
+
+        <div class="mock-panes">
+          <div class="w-group">
+            <div class="w-group-title"><span>Tracks with Title/Album/Artist Confirmed (No Track #)</span><span>Target: 12</span></div>
+            <table class="w-table">
+              <thead><tr><th>Album</th><th>Title</th><th>Artist</th><th>File Name</th></tr></thead>
+              <tbody>
+                <tr><td>Coastal Drive</td><td>Ocean Breeze</td><td>Blue Horizon</td><td>Ocean_Breeze.mp3</td></tr>
+                <tr><td>Night City EP</td><td>Neon Lights</td><td>Neon Wave</td><td>Neon_Lights.mp3</td></tr>
+                <tr><td>Night City EP</td><td>Starlight</td><td>Neon Wave</td><td>Starlight.mp3</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:5px;">
+            <div class="w-group">
+              <div class="w-group-title"><span>Confirmed Track Numbers</span><span>Confirmed: 2</span></div>
+              <table class="w-table">
+                <thead><tr><th>Title</th><th>Album</th><th>Artist</th><th>Track</th><th>Disc</th></tr></thead>
+                <tbody>
+                  <tr><td>Sunset Road</td><td>Coastal Drive</td><td>Blue Horizon</td><td style="text-align:center;">3/12</td><td style="text-align:center;">1/1</td></tr>
+                  <tr><td>Midnight Drive</td><td>Night City EP</td><td>Neon Wave</td><td style="text-align:center;">1/6</td><td style="text-align:center;">1/1</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; padding:2px;">
+              <span class="w-btn primary">Start</span>
+              <span class="w-btn">Delete Selected Track #</span>
+            </div>
+
+            <div class="w-group">
+              <div class="w-group-title"><span>Unresolved Track Numbers</span><span>Unresolved: 1</span></div>
+              <table class="w-table" style="margin-bottom:6px;">
+                <thead><tr><th>Title</th><th>Album</th><th>Artist</th></tr></thead>
+                <tbody>
+                  <tr class="w-row-sel"><td>Demo Sketch 01</td><td>Private Tape</td><td>Indie Artist</td></tr>
+                </tbody>
+              </table>
+              <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap; font-size:10.5px;">
+                <span>Track:</span><span class="w-input" style="width:32px;text-align:right;">4</span>
+                <span>/ Total:</span><span class="w-input" style="width:32px;text-align:right;">10</span>
+                <span>Disc (opt):</span><span class="w-input" style="width:28px;text-align:right;">1</span>
+                <span>/ Total Discs:</span><span class="w-input" style="width:28px;text-align:right;">1</span>
+                <span class="w-btn primary" style="margin-left:auto;">Apply Manual (Enter)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="w-statusbar">Processing: 3/15 (OK 2 / Unresolved 1)</div>
+    </div>
+
+    <!-- 5-Stage Lookup Flow SVG -->
+    <p style="margin:12px 0 6px; font-size:13px; font-weight:700; color:#334155;">5-Stage Track Number Lookup Pipeline (with API Rate-Limit Protection)</p>
+    <svg viewBox="0 0 1040 82" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+        </marker>
+      </defs>
+      <!-- Boxes -->
+      <rect x="4" y="10" width="180" height="62" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+      <text x="94" y="33" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">0. Album Pool Cache</text>
+      <text x="94" y="52" text-anchor="middle" font-size="10.5" fill="#047857">Zero API calls / Unified release</text>
+
+      <line x1="184" y1="41" x2="212" y2="41" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <rect x="216" y="10" width="180" height="62" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+      <text x="306" y="33" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">1. MusicBrainz API</text>
+      <text x="306" y="52" text-anchor="middle" font-size="10.5" fill="#1d4ed8">Preferred Region + XW bonus</text>
+
+      <line x1="396" y1="41" x2="424" y2="41" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <rect x="428" y="10" width="180" height="62" rx="8" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+      <text x="518" y="33" text-anchor="middle" font-size="12" font-weight="700" fill="#3730a3">2. iTunes Search API</text>
+      <text x="518" y="52" text-anchor="middle" font-size="10.5" fill="#4338ca">Selected Country &rarr; US fallback</text>
+
+      <line x1="608" y1="41" x2="636" y2="41" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <rect x="640" y="10" width="180" height="62" rx="8" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
+      <text x="730" y="33" text-anchor="middle" font-size="12" font-weight="700" fill="#854d0e">3. Reverse Song Lookup</text>
+      <text x="730" y="52" text-anchor="middle" font-size="10.5" fill="#a16207">Find album via sample track</text>
+
+      <line x1="820" y1="41" x2="848" y2="41" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <rect x="852" y="10" width="184" height="62" rx="8" fill="#fdf2f8" stroke="#ec4899" stroke-width="1.5"/>
+      <text x="944" y="33" text-anchor="middle" font-size="12" font-weight="700" fill="#9d174d">4. AcoustID (Optional)</text>
+      <text x="944" y="52" text-anchor="middle" font-size="10.5" fill="#be185d">Audio fingerprint via fpcalc</text>
+    </svg>
+
+    <div class="callout" style="margin-top:12px;">
+      <strong>Accuracy Disclaimer &amp; Manual Entry Tip</strong>
+      Due to regional editions, live versions, or indie uploads, automated track number lookup is <strong>not guaranteed to be accurate</strong>.
+      For unresolved tracks, enter the Track # and Total Tracks and press <span class="kbd">Enter</span>; <em>Total Tracks</em> and <em>Disc</em> values stay filled so you can quickly tag consecutive tracks on the same album.
+    </div>
+  </section>
+
+  <!-- 5. FAQ -->
+  <section class="section">
+    <h2 class="section-title"><span class="sec-num">5</span> Troubleshooting &amp; FAQ</h2>
+    <table class="ref-table">
+      <tbody>
+        <tr>
+          <th style="width:280px;">M4A / MP4 opens an external player</th>
+          <td>The built-in <code>pygame-ce</code> audio engine does not support AAC/M4A decoding on all systems. RTGS safely falls back to your default Windows media player (in-app Stop and Seek Bar are disabled for external playback).</td>
+        </tr>
+        <tr>
+          <th>AcoustID shows "Invalid API Key"</th>
+          <td>Make sure you entered the <strong>Application API Key</strong> created under <em>My Applications</em> on acoustid.org, not the personal User API Key shown under <em>Your account</em>.</td>
+        </tr>
+        <tr>
+          <th>What is <code>.tag_curator_state.json</code>?</th>
+          <td>It stores your current pending queue order and original tag snapshots inside the music folder so you can resume or reset safely. You may delete it once your library cleanup is finished.</td>
+        </tr>
+        <tr>
+          <th>Does "Reset" remove track numbers?</th>
+          <td>No. Main window Reset restores Title, Album, and Artist tags only. To remove track/disc numbers, use <strong>Delete Selected Track #</strong> inside the Track Number Assignment window.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>
+</body>
+</html>
